@@ -115,4 +115,12 @@ npm run build
 
 ## 许可协议
 
-[MIT](LICENSE) © 2026 llll415
+本项目以 [MIT](LICENSE) 协议开源，© 2026 llll415。
+
+### 第三方组件
+
+- **netty-codec-http 4.1.97.Final**（[Netty](https://netty.io/)）— Apache License 2.0，内嵌于模组 jar 中提供 HTTP/WebSocket 服务端支持（Minecraft 自带 Netty 其他模块但不含 HTTP 编解码器）。
+- **@xterm/xterm 6.0.0**、**@xterm/addon-fit 0.11.0**（[xterm.js](https://github.com/xtermjs/xterm.js)）— MIT，由 esbuild 打包进 `app.js` / `app.css`。
+- 构建工具：Fabric Loom 1.7.4、Gradle 8.8（Apache-2.0）、esbuild 0.28.2（MIT）。
+
+各组件完整许可文本与版权声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

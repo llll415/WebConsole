@@ -115,4 +115,12 @@ The mod is designed to work out of the box on trusted networks, so it has no bui
 
 ## License
 
-[MIT](LICENSE) © 2026 llll415
+This project is released under the [MIT License](LICENSE), © 2026 llll415.
+
+### Third-party components
+
+- **netty-codec-http 4.1.97.Final** ([Netty](https://netty.io/)) — Apache License 2.0, embedded in the mod jar to provide the HTTP/WebSocket server (Minecraft ships the rest of Netty but not the HTTP codec).
+- **@xterm/xterm 6.0.0** and **@xterm/addon-fit 0.11.0** ([xterm.js](https://github.com/xtermjs/xterm.js)) — MIT, bundled into `app.js` / `app.css` by esbuild.
+- Build tools: Fabric Loom 1.7.4 and Gradle 8.8 (Apache-2.0), esbuild 0.28.2 (MIT).
+
+Full license texts and copyright notices for these components are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
