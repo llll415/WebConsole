@@ -1,0 +1,80 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    // netty-codec-http is not part of Minecraft's library set, so it is embedded
+    // in the mod jar. The rest of Netty (buffer/codec/transport/common) is
+    // provided by Minecraft at runtime.
+    embed
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Provided by Minecraft at runtime; only needed for compilation.
+    compileOnly "org.apache.logging.log4j:log4j-core:2.22.1"
+
+    // On the dev-run classpath; the production jar embeds this jar instead.
+    modImplementation "io.netty:netty-codec-http:4.1.97.Final"
+
+    embed("io.netty:netty-codec-http:4.1.97.Final") {
+        transitive = false
+    }
+}
+
+loom {
+    runs {
+        server {
+            server()
+            runDir "run"
+        }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from({
+        configurations.embed.collect { it.isDirectory() ? it : zipTree(it) }
+    }) {
+        exclude 'META-INF/**'
+        exclude 'module-info.class'
+    }
+
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
