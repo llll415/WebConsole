@@ -6,3 +6,15 @@ out/
 *.iml
 web/node_modules/
 web/.cache/
+
+# Editors / OS
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Logs / crash dumps
+*.log
+hs_err_pid*

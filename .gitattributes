@@ -1,0 +1,17 @@
+# Normalize text files to LF in the repository
+* text=auto eol=lf
+
+# Binary files
+*.jar binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.zip binary
+
+# Batch files use CRLF on Windows
+*.bat text eol=crlf
+
+# Shell scripts must keep LF so they run on Linux/macOS
+gradlew text eol=lf
+*.sh text eol=lf
