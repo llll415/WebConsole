@@ -9,7 +9,7 @@ The page is just an xterm.js terminal: no dashboard, no separate input box, no b
 Author: [@llll415](https://github.com/llll415)
 
 > [!NOTE]
-> **About vibe coding**: This is a personal project built with the help of AI coding assistants, with the author directing the requirements, reviewing the code and testing it on a real server. It works in local testing, and the codebase is small — feel free to read, use or improve it.
+> **About vibe coding**: This is a personal project built with the help of AI coding assistants. It works in local testing, and the codebase is small — feel free to read, use or improve it.
 
 ## Features
 
@@ -93,22 +93,16 @@ The mod writes `config/webconsole.json` on first start:
 
 | Key | Meaning |
 | --- | --- |
-| `bind` | Address to bind. `0.0.0.0` exposes it to the LAN; set it to `127.0.0.1` to allow local access only. |
-| `port` | HTTP/WebSocket port. |
-| `maxLogLines` | Number of recent log lines kept for new clients. |
-| `maxLineLength` | Maximum characters rendered per log line. |
-| `maxCommandLength` | Maximum accepted command length. |
-| `enabled` | Set to `false` to keep capturing logs without opening the socket. |
+| `bind` | Bind address |
+| `port` | HTTP/WebSocket port |
+| `maxLogLines` | Number of recent log lines kept for new clients |
+| `maxLineLength` | Maximum characters rendered per log line |
+| `maxCommandLength` | Maximum accepted command length |
+| `enabled` | Set to `false` to keep capturing logs without opening the socket |
 
 ## Network and access
 
-The mod is designed to work out of the box on a trusted LAN, so it has no built-in login, password, whitelist or Origin check. It listens on `0.0.0.0:8150` by default, and any device on the LAN that can reach the port can connect with console permissions — so use it only on networks you trust.
-
-If the machine is not fully trusted (public networks, large shared campus/dorm networks, or a machine with a public IP), add one layer of restriction — any of these will do:
-
-- Set `bind` in `config/webconsole.json` to `127.0.0.1` for local-only access, then reach it through an SSH tunnel or an authenticated reverse proxy;
-- Firewall port 8150 so only trusted devices can reach it;
-- Put it behind a VPN.
+The mod is designed to work out of the box on trusted networks, so it has no built-in login, password, whitelist or Origin check. It listens on `0.0.0.0:8150` by default — please use it only on networks you trust.
 
 ## How it works
 
