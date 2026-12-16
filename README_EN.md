@@ -52,7 +52,7 @@ On Windows:
 .\gradlew.bat build
 ```
 
-The mod jar is written to `build/libs/webconsole-1.0.0.jar`.
+The mod jar is written to `build/libs/webconsole-1.0.1.jar`.
 
 The jar embeds `netty-codec-http` because Minecraft ships the rest of Netty but not the HTTP codec. The embedded version matches Minecraft 1.21.1's Netty 4.1.97.
 
@@ -66,7 +66,7 @@ npm run build
 
 ## Install and run
 
-1. Put `webconsole-1.0.0.jar` into the server's `mods/` directory.
+1. Put `webconsole-1.0.1.jar` into the server's `mods/` directory.
 2. Start the server.
 3. Open `http://<server-ip>:8150/` in a browser on the LAN.
 

@@ -52,7 +52,7 @@ Windows 下：
 .\gradlew.bat build
 ```
 
-模组 jar 输出到 `build/libs/webconsole-1.0.0.jar`。
+模组 jar 输出到 `build/libs/webconsole-1.0.1.jar`。
 
 jar 内嵌了 `netty-codec-http`：Minecraft 自带了 Netty 的其他模块，但没有 HTTP 编解码器。内嵌版本与 Minecraft 1.21.1 使用的 Netty 4.1.97 保持一致。
 
@@ -66,7 +66,7 @@ npm run build
 
 ## 安装与运行
 
-1. 把 `webconsole-1.0.0.jar` 放进服务器的 `mods/` 目录。
+1. 把 `webconsole-1.0.1.jar` 放进服务器的 `mods/` 目录。
 2. 启动服务器。
 3. 在局域网内的浏览器中打开 `http://<服务器IP>:8150/`。
 

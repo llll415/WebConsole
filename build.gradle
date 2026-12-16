@@ -77,4 +77,8 @@ jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+
+    from("THIRD_PARTY_NOTICES.md") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
 }
